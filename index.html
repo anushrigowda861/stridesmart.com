@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StrideSmart | Heated Winter Footwear</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="hero-layout">
+        <div class="hero-content">
+          <h1>StrideSmart</h1>
+          <p>Smart heated footwear designed for Canadian winters.</p>
+          <a class="feature-link" href="#features">Explore features</a>
+        </div>
+
+        <img
+          class="hero-image"
+          src="./StrideSmart_Dashboard.png"
+          alt="StrideSmart app showing temperature and battery levels for both boots"
+          width="498"
+          height="1008"
+        >
+      </div>
+    </section>
+
+    <section class="panel" id="features">
+      <h2>StrideSmart features</h2>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Adjustable warmth</h3>
+          <p>Choose a heat setting that suits your comfort outdoors.</p>
+        </article>
+
+        <article class="feature-card">
+          <h3>Mobile app control</h3>
+          <p>Adjust the temperature and check the battery level of each boot.</p>
+        </article>
+
+        <article class="feature-card">
+          <h3>Step tracking</h3>
+          <p>See how many steps you’ve taken throughout the day.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="temperature-demo">
+      <h2>Try the temperature control</h2>
+      <p>Move the slider to preview a sample heat setting.</p>
+
+      <label for="heat-slider">Target temperature (°C)</label>
+      <input id="heat-slider" type="range" min="24" max="38" value="32">
+      <output id="heat-value" for="heat-slider">32°C</output>
+    </section>
+  </main>
+
+  <script>
+    const heatSlider = document.getElementById("heat-slider");
+    const heatValue = document.getElementById("heat-value");
+
+    function updateTemperature() {
+      heatValue.textContent = `${heatSlider.value}°C`;
+    }
+
+    heatSlider.addEventListener("input", updateTemperature);
+    updateTemperature();
+  </script>
+</body>
+</html>
